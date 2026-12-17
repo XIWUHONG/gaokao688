@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2ecdf">
+  <meta name="description" content="高考英语高频 688 词：按原 PDF 完整收录的背诵卡片、词表与出题练习，纯前端离线可用。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="小鱼 688">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>小鱼 688 · 高考英语高频词汇</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-fish" viewBox="0 0 48 48">
+      <path d="M6.5 24c5.5-8.4 14.5-11.6 23.4-8.5 3.3 1.1 6.2 3.1 8.6 5.9l7-5.2v15.6l-7-5.2c-2.4 2.8-5.3 4.8-8.6 5.9-8.9 3.1-17.9-.1-23.4-8.5Z"/>
+      <circle cx="17.6" cy="22.2" r="1.5" fill="currentColor" stroke="none"/>
+      <path d="M24.8 28.1c2.4 1.4 4.8 1.4 7.2 0"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="6.3"/>
+      <path d="m15.6 15.6 4.8 4.8"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.7 12s3.3-6.2 9.3-6.2S21.3 12 21.3 12s-3.3 6.2-9.3 6.2S2.7 12 2.7 12Z"/>
+      <circle cx="12" cy="12" r="2.7"/>
+    </symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24">
+      <rect x="1.8" y="5.2" width="20.4" height="13.6" rx="2.4"/>
+      <path d="M5.4 9.3h.01M8.6 9.3h.01M11.8 9.3h.01M15 9.3h.01M18.2 9.3h.01M5.4 12.4h.01M8.6 12.4h.01M11.8 12.4h.01M15 12.4h.01M18.2 12.4h.01M7.5 15.5h9"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6"/>
+    </symbol>
+    <symbol id="icon-cards" viewBox="0 0 24 24">
+      <rect x="5.2" y="3.8" width="14.2" height="17.4" rx="2.7"/>
+      <path d="M9 8.2h6.4M9 12h6.4M9 15.6h3.6"/>
+      <path d="M3.2 7.5v9.2a3.3 3.3 0 0 0 3.3 3.3"/>
+    </symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24">
+      <path d="M9 6.4h11M9 12h11M9 17.6h11"/>
+      <circle cx="4.2" cy="6.4" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+      <circle cx="4.2" cy="17.6" r="1.1" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24">
+      <path d="M4 20l4.2-1L18.6 8.6a2 2 0 0 0 0-2.8l-.4-.4a2 2 0 0 0-2.8 0L5 15.8 4 20Z"/>
+      <path d="M14.5 6.3l3.2 3.2M5 15.8l3.2 3.2"/>
+    </symbol>
+    <symbol id="icon-share" viewBox="0 0 24 24">
+      <path d="M12 15V3M8 6.4 12 2.4l4 4"/>
+      <path d="M6.8 11.4H5.3a1.8 1.8 0 0 0-1.8 1.8v6.1a1.8 1.8 0 0 0 1.8 1.8h13.4a1.8 1.8 0 0 0 1.8-1.8v-6.1a1.8 1.8 0 0 0-1.8-1.8h-1.5"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" type="button" data-action="show-view" data-view="study" aria-label="小鱼 688，回到背诵">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-fish"></use></svg></span>
+        <span class="brand-copy">
+          <span class="brand-title">小鱼 <strong>688</strong></span>
+          <span class="brand-sub">高考核心词汇</span>
+        </span>
+      </button>
+
+      <nav class="tabs" aria-label="主要功能">
+        <button class="tab is-active" type="button" data-action="show-view" data-view="study" aria-current="page">背诵</button>
+        <button class="tab" type="button" data-action="show-view" data-view="library">词表</button>
+        <button class="tab" type="button" data-action="show-view" data-view="quiz">出题</button>
+      </nav>
+
+      <span class="topbar-note" id="sourceNote">原 PDF 29 页 · 688 词</span>
+
+      <button class="ios-install-button" id="iosInstallButton" type="button" data-action="open-install-guide" aria-label="添加到主屏幕" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-share"></use></svg>
+        <span>添加到主屏幕</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="boot-error" id="bootError" role="alert" hidden></div>
+
+    <section class="view" id="view-study" data-view-panel="study">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>高考英语高频 <span class="js-count">688</span> 词 · 小鱼记忆 3.0</p>
+          <h1><span class="marker" id="heroCount">688</span> 个词，<br>背一个，算一个。</h1>
+          <p class="hero-lede">把原 PDF 的 29 页词表按原顺序搬进这里。考频、音标、词义、页码和每一条小鱼记忆都保留原样。</p>
+        </div>
+
+        <div class="hero-stats" aria-label="学习概览">
+          <div class="stat-major">
+            <div class="stat-major-head">
+              <span class="stat-label">已掌握</span>
+              <span class="stat-ratio"><strong id="heroMastered">0</strong><span> / <span id="heroTotal">688</span></span></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="688" aria-valuenow="0" id="heroProgressTrack">
+              <span class="progress-fill" id="heroMasteredBar"></span>
+            </div>
+            <p class="stat-foot">按「掌握」标记统计；记录只留在这台设备上。</p>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-label">上次答错</span>
+            <strong id="heroWrong">0</strong>
+            <span class="stat-sub">答题后自动进入错题筛选</span>
+          </div>
+          <div class="stat-mini">
+            <span class="stat-label">答题正确率</span>
+            <strong id="heroAccuracy">—</strong>
+            <span class="stat-sub" id="heroAttempts">还没有答题</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="study-grid">
+        <section class="study-board panel" aria-labelledby="studyTitle">
+          <h2 class="sr-only" id="studyTitle">背诵卡片</h2>
+          <div class="study-toolbar">
+            <div class="filter-block">
+              <span class="toolbar-label">范围</span>
+              <div class="filter-chips" role="group" aria-label="按掌握状态筛选">
+                <button class="chip" type="button" data-action="study-filter" data-filter="all">全部</button>
+                <button class="chip" type="button" data-action="study-filter" data-filter="unmarked">未标记</button>
+                <button class="chip" type="button" data-action="study-filter" data-filter="unknown">生疏</button>
+                <button class="chip" type="button" data-action="study-filter" data-filter="fuzzy">模糊</button>
+                <button class="chip" type="button" data-action="study-filter" data-filter="known">掌握</button>
+                <button class="chip" type="button" data-action="study-filter" data-filter="wrong">错题</button>
+              </div>
+            </div>
+            <label class="select-field">
+              <span class="toolbar-label">页码</span>
+              <select id="studyPageSelect" data-change="study-page"></select>
+            </label>
+          </div>
+
+          <div class="study-position" id="studyPosition" aria-live="polite"></div>
+          <div class="study-stage" id="studyStage"></div>
+        </section>
+
+        <aside class="side-stack" aria-label="学习进度与操作提示">
+          <section class="panel progress-panel" id="progressPanel"></section>
+          <section class="panel hint-panel">
+            <div class="hint-head">
+              <span class="hint-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-keyboard"></use></svg></span>
+              <span>背诵小贴士</span>
+            </div>
+            <ul class="key-list">
+              <li><kbd>空格</kbd><span>显示释义与助记</span></li>
+              <li><kbd>←</kbd><kbd>→</kbd><span>上一个 / 下一个</span></li>
+              <li><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span>标记生疏 / 模糊 / 掌握</span></li>
+            </ul>
+            <p class="hint-note">先看单词和音标回想一下，再翻面核对；标记后会自动跳到下一词。</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section class="view" id="view-library" data-view-panel="library" hidden>
+      <header class="section-head">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>完整词表</p>
+        <h1><span class="js-count">688</span> 条，一条不少。</h1>
+        <p class="section-lede">可以按单词、词义或小鱼记忆搜索，也可以按页码和掌握状态筛选。点「去背」会直接打开那张卡片。</p>
+      </header>
+
+      <div class="library-toolbar panel">
+        <label class="search-box">
+          <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-search"></use></svg></span>
+          <input id="librarySearch" type="search" placeholder="搜索单词、词义或小鱼记忆" autocomplete="off" spellcheck="false" aria-label="搜索单词、词义或小鱼记忆">
+        </label>
+        <div class="library-filters">
+          <label class="select-field">
+            <span class="toolbar-label">状态</span>
+            <select id="libraryStatusSelect" data-change="library-status"></select>
+          </label>
+          <label class="select-field">
+            <span class="toolbar-label">页码</span>
+            <select id="libraryPageSelect" data-change="library-page"></select>
+          </label>
+          <label class="check-field">
+            <input type="checkbox" id="libraryWrongOnly" data-change="library-wrong">
+            <span>只看上次答错</span>
+          </label>
+          <button class="text-button" type="button" data-action="library-reset">清除筛选</button>
+        </div>
+      </div>
+
+      <div class="library-meta">
+        <p id="libraryCount" aria-live="polite"></p>
+        <p class="library-order">原表顺序 · 考频从高到低</p>
+      </div>
+
+      <div id="libraryResults" class="library-results"></div>
+    </section>
+
+    <section class="view" id="view-quiz" data-view-panel="quiz" hidden>
+      <div id="quizRoot"></div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#icon-fish"></use></svg></div>
+      <div class="footer-copy">
+        <p class="footer-title">小鱼 688 · 高考核心词汇</p>
+        <p>词条来自《高考英语高频688词（小鱼记忆3.0）》29 页原表；考频、音标、词义、页码和小鱼记忆按原表收录。</p>
+        <p class="footer-small">纯前端 · 可添加到 iPhone 主屏幕 · 学习记录只保存在当前浏览器 <button class="footer-install-link" type="button" data-action="open-install-guide" aria-haspopup="dialog">安装说明</button></p>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="mobile-tabbar" aria-label="手机端功能导航">
+    <button class="mobile-tab is-active" type="button" data-action="show-view" data-view="study" aria-current="page">
+      <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-cards"></use></svg></span>
+      <span class="mobile-tab-label">背诵</span>
+    </button>
+    <button class="mobile-tab" type="button" data-action="show-view" data-view="library">
+      <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-list"></use></svg></span>
+      <span class="mobile-tab-label">词表</span>
+    </button>
+    <button class="mobile-tab" type="button" data-action="show-view" data-view="quiz">
+      <span class="mobile-tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-pen"></use></svg></span>
+      <span class="mobile-tab-label">出题</span>
+    </button>
+  </nav>
+
+  <dialog class="install-dialog" id="installDialog" aria-labelledby="installTitle">
+    <div class="install-sheet">
+      <div class="install-head">
+        <span class="install-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-share"></use></svg></span>
+        <button class="install-close" type="button" data-action="close-install-guide" aria-label="关闭安装说明">×</button>
+      </div>
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>iPhone / iPad 安装</p>
+      <h2 id="installTitle">把「小鱼 688」放到主屏幕</h2>
+      <p class="install-intro">安装后可以从主屏幕像 App 一样打开，页面会铺满屏幕；首次联网加载完成后，词库和页面会缓存到本机，断网也能继续背。</p>
+      <p class="install-wechat"><strong>如果是在微信里打开的：</strong>先点右上角「···」，选择「在 Safari 中打开」。</p>
+      <ol class="install-steps">
+        <li><span class="install-step-num">1</span><span>在 <strong>Safari</strong> 中打开本页面。</span></li>
+        <li><span class="install-step-num">2</span><span>点 Safari 底部工具栏的 <strong>分享</strong> 按钮（方框里一个向上的箭头）。</span></li>
+        <li><span class="install-step-num">3</span><span>向下滑，选择 <strong>添加到主屏幕</strong>。</span></li>
+        <li><span class="install-step-num">4</span><span>点右上角 <strong>添加</strong>，之后从主屏幕的「小鱼 688」打开。</span></li>
+      </ol>
+      <p class="install-note"><strong>请固定安装地址：</strong>学习记录绑定你安装时的网址。请使用长期固定的 HTTPS 地址，不要用临时预览、局域网 IP 或会变化的链接安装；地址一变，主屏幕 App 会读不到旧记录，看起来就像没有保存。离线缓存也只有 HTTPS 才会生效。学习记录只保存在这台设备上。</p>
+      <button class="btn btn-primary btn-block" type="button" data-action="close-install-guide">知道了</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript">这个页面需要启用 JavaScript 才能显示词条和出题。</div>
+  </noscript>
+
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
